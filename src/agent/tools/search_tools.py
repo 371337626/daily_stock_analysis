@@ -247,7 +247,7 @@ def _handle_search_comprehensive_intel(stock_code: str, stock_name: str) -> dict
         intel_results = service.search_comprehensive_intel(
             stock_code=query_code,
             stock_name=query_name,
-            max_searches=6,
+            max_searches=6 if asset_type == "index" else 7,
         )
     except CancelledError:
         raise

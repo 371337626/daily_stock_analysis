@@ -2318,7 +2318,7 @@ class SearchService:
     NEWS_OVERSAMPLE_MAX = 10
     FUTURE_TOLERANCE_DAYS = 1
     ANALYTICAL_INTEL_LOOKBACK_DAYS = 180
-    ANALYTICAL_INTEL_DIMENSIONS = {"market_analysis", "earnings", "industry"}
+    ANALYTICAL_INTEL_DIMENSIONS = {"market_analysis", "earnings", "industry", "delisting_risk"}
     _CHINESE_TEXT_RE = re.compile(r"[\u3400-\u4dbf\u4e00-\u9fff]")
     _US_STOCK_RE = re.compile(r"^[A-Za-z]{1,5}(\.[A-Za-z])?$")
     _DIRECT_NEWS_CATEGORY = "direct_company_news"
@@ -4721,6 +4721,16 @@ class SearchService:
                     'strict_freshness': False,
                 },
             ]
+            if not is_index_etf:
+                search_dimensions.append(
+                    {
+                        'name': 'delisting_risk',
+                        'query': f"{effective_name} {stock_code} delisting risk going concern bankruptcy audit warning",
+                        'desc': 'delisting risk check',
+                        'tavily_topic': None,
+                        'strict_freshness': False,
+                    }
+                )
         else:
             search_dimensions = [
                 {
@@ -4778,6 +4788,16 @@ class SearchService:
                     'strict_freshness': False,
                 },
             ]
+            if not is_index_etf:
+                search_dimensions.append(
+                    {
+                        'name': 'delisting_risk',
+                        'query': f"{stock_name} {stock_code} 退市风险 ST 风险警示 审计意见 净资产 立案调查 面值退市",
+                        'desc': 'delisting risk check',
+                        'tavily_topic': None,
+                        'strict_freshness': False,
+                    }
+                )
         
         search_days = self._effective_news_window_days()
         target_per_dimension = 3
@@ -4915,13 +4935,14 @@ class SearchService:
         lines = [f"【{stock_name} 情报搜索结果】"]
         
         # 维度展示顺序
-        display_order = ['latest_news', 'announcements', 'market_analysis', 'risk_check', 'earnings', 'industry']
+        display_order = ['latest_news', 'announcements', 'market_analysis', 'risk_check', 'delisting_risk', 'earnings', 'industry']
 
         dim_labels = {
             'latest_news': '📰 最新消息',
             'announcements': '📋 公司公告',
             'market_analysis': '📈 机构分析',
             'risk_check': '⚠️ 风险排查',
+            'delisting_risk': '🚨 退市与合规排雷',
             'earnings': '📊 业绩预期',
             'industry': '🏭 行业分析',
         }
