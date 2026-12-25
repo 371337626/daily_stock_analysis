@@ -14,7 +14,7 @@ aliases: [退市, 退市风险, 排雷, ST风险]
 default_active: false
 default_router: false
 default_priority: 20
-market_regimes: [trending_down, volatile, bear]
+market_regimes: [trending_down, volatile]
 
 instructions: |
   **退市风险排雷策略（Delisting Risk Screening Strategy）**
