@@ -160,7 +160,7 @@ Open the `Actions` tab and click `I understand my workflows, go ahead and enable
 
 #### Done
 
-By default, the workflow triggers every day at 12:30 Beijing time and skips analysis on non-trading days. Forced runs, trading-day checks, and resume rules are covered in the [Full Guide](./full-guide_EN.md#scheduled-task-configuration).
+By default, the workflow triggers every day at 18:00 Beijing time and skips analysis on non-trading days. Forced runs, trading-day checks, and resume rules are covered in the [Full Guide](./full-guide_EN.md#scheduled-task-configuration).
 
 ### Option 2: Local / Docker Deployment · [Desktop demo](https://youtu.be/rHbl5H8JagU)
 
