@@ -206,7 +206,7 @@ To get started quickly, you need at minimum:
 
 ### 5. Done!
 
-The workflow triggers every day at **12:00 (Beijing Time)**; analysis still follows the trading-day check.
+The workflow triggers every day at **12:30 (Beijing Time)**; analysis still follows the trading-day check.
 
 ---
 
@@ -887,7 +887,7 @@ Edit `.github/workflows/00-daily-analysis.yml`:
 ```yaml
 schedule:
   # UTC time, Beijing time = UTC + 8
-  - cron: '0 4 * * *'      # Every day at 12:00 (Beijing Time)
+  - cron: '30 4 * * *'      # Every day at 12:30 (Beijing Time)
 ```
 
 Common time reference:

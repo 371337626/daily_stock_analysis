@@ -482,13 +482,13 @@ git push
 
 ### Schedule Details
 
-Default configuration: Trigger **every day at 12:00 Beijing Time**; analysis still follows the trading-day check
+Default configuration: Trigger **every day at 12:30 Beijing Time**; analysis still follows the trading-day check
 
 Modify time: Edit cron expression in `.github/workflows/00-daily-analysis.yml`:
 
 ```yaml
 schedule:
-  - cron: '0 4 * * *'     # UTC time, +8 = Beijing time
+  - cron: '30 4 * * *'     # UTC time, +8 = Beijing time
 ```
 
 Common cron examples:
