@@ -1995,7 +1995,7 @@ External AI clients (such as Claude Code, Cursor, Codex, and Gemini CLI) can con
    ```
 
 Built-in strategy resources (MCP `resources`):
-- Exposes all 20 built-in analysis strategies (`strategies/*.yaml`) via `resources/list` and `resources/read`, sorted alphabetically by strategy name under read-only URIs `dsa://strategies/{name}` (for example `dsa://strategies/dragon_head` and `dsa://strategies/shrink_pullback`) with `application/json` MIME type.
+- Exposes all 21 built-in analysis strategies (`strategies/*.yaml`) via `resources/list` and `resources/read`, sorted alphabetically by strategy name under read-only URIs `dsa://strategies/{name}` (for example `dsa://strategies/dragon_head` and `dsa://strategies/shrink_pullback`) with `application/json` MIME type.
 - Reading a strategy resource returns structured JSON (`uri`, `name`, `display_name`, `description`, `category`, `core_rules`, `required_tools`, `aliases`, `market_regimes`, `instructions`, and `source`) so external agents can directly reuse DSA's strategy methodology.
 
 Default safety boundaries:

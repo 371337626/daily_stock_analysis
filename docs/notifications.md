@@ -121,7 +121,7 @@ Telegram 文本消息遇到 HTTP 429 时，优先按 [Bot API 的 `parameters.re
 
 <!-- notification-actions-env-table:end -->
 
-默认 workflow 仍不映射 `MARKDOWN_TO_IMAGE_CHANNELS` 与 `MERGE_EMAIL_NOTIFICATION`。它们是发送形态或聚合行为开关，不是渠道凭证；在 Actions 中自动开始读取同名 Secret/Variable 会引入额外行为变化。
+当前 workflow 已映射 `MERGE_EMAIL_NOTIFICATION`：优先读取同名 Variable，其次读取 Secret，未配置时为 `false`，保持合并推送默认关闭。`MARKDOWN_TO_IMAGE_CHANNELS` 仍不映射；如需启用转图，应显式修改 workflow 并安装所选转图工具。
 
 ## 图片报告分享模板
 
@@ -330,7 +330,7 @@ Docker 场景可通过 `--env-file .env` / Compose `env_file` 注入通知相关
 
 默认 `00-daily-analysis.yml` 只读取表格中显式映射的 Secret / Variable。新增 repository Secret 或 Variable 后，只有变量名已经出现在 workflow `env:` 中才会进入运行进程；`STOCK_GROUP_N` / `EMAIL_GROUP_N` 这类任意编号变量不会自动导入。
 
-Secret 适合 token、password、webhook URL 等敏感项；Variable 适合 `WECHAT_MSG_TYPE`、`EMAIL_SENDER_NAME`、路由、降噪窗口和时区这类非敏感行为配置。`MARKDOWN_TO_IMAGE_CHANNELS` 与 `MERGE_EMAIL_NOTIFICATION` 默认不映射，如需在自己的 fork 中使用，应显式修改 workflow 并补充对应测试。
+Secret 适合 token、password、webhook URL 等敏感项；Variable 适合 `WECHAT_MSG_TYPE`、`EMAIL_SENDER_NAME`、路由、降噪窗口和时区这类非敏感行为配置。`MERGE_EMAIL_NOTIFICATION` 已支持通过同名 Variable 或 Secret 配置，默认 `false`。`MARKDOWN_TO_IMAGE_CHANNELS` 默认不映射，如需在自己的 fork 中使用，应显式修改 workflow 并补充对应测试。
 
 ## Desktop
 

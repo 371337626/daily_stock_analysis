@@ -24,7 +24,6 @@ NOTIFICATIONS_DOC_PATH = ROOT_DIR / "docs/notifications.md"
 
 P0_EXCLUDED_BEHAVIOR_SWITCHES = {
     "MARKDOWN_TO_IMAGE_CHANNELS",
-    "MERGE_EMAIL_NOTIFICATION",
 }
 
 
@@ -77,6 +76,14 @@ def test_daily_analysis_feishu_status_accepts_webhook_or_app_bot_triad() -> None
 
     for key in ("FEISHU_WEBHOOK_URL", "FEISHU_APP_ID", "FEISHU_APP_SECRET", "FEISHU_CHAT_ID"):
         assert key in status_line
+
+
+def test_daily_analysis_maps_merge_email_notification_with_opt_in_default() -> None:
+    env = _load_daily_analysis_env()
+
+    assert env["MERGE_EMAIL_NOTIFICATION"] == (
+        "${{ vars.MERGE_EMAIL_NOTIFICATION || secrets.MERGE_EMAIL_NOTIFICATION || 'false' }}"
+    )
 
 
 def test_daily_analysis_keeps_deferred_behavior_switches_unmapped() -> None:

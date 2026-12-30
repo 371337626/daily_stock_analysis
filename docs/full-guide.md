@@ -2209,7 +2209,7 @@ worker 会把 `triggered`、`skipped`、`degraded`、`failed` 写入 `alert_trig
    ```
 
 内置策略只读资源（MCP `resources`）：
-- 通过 `resources/list` 与 `resources/read` 暴露仓库内置的 20 套分析策略（`strategies/*.yaml`），按策略名排序，固定只读 URI 形如 `dsa://strategies/{name}`（例如 `dsa://strategies/dragon_head`、`dsa://strategies/shrink_pullback`），MIME 类型为 `application/json`。
+- 通过 `resources/list` 与 `resources/read` 暴露仓库内置的 21 套分析策略（`strategies/*.yaml`），按策略名排序，固定只读 URI 形如 `dsa://strategies/{name}`（例如 `dsa://strategies/dragon_head`、`dsa://strategies/shrink_pullback`），MIME 类型为 `application/json`。
 - 读取单条资源返回结构化 JSON（含 `uri`、`name`、`display_name`、`description`、`category`、`core_rules`、`required_tools`、`aliases`、`market_regimes`、`instructions`、`source`），方便外部 Agent 直接复用 DSA 的策略评估框架。
 
 默认安全边界：

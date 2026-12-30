@@ -36,6 +36,10 @@ export const BUILTIN_STRATEGY_TEXT: Record<string, Record<UiLanguage, StrategyTe
     zh: { name: '缠论', description: '基于缠论笔、线段、中枢结构，判断趋势级别、买卖点与背驰信号。' },
     en: { name: 'Chan Theory', description: 'Uses Chan Theory strokes, segments and pivots to judge trend level, buy/sell points and divergence signals.' },
   },
+  delisting_risk: {
+    zh: { name: '退市风险排雷', description: '按A股交易类、财务类、规范类与重大违法类强制退市红线，系统排查低价股与亏损股的退市及ST风险。' },
+    en: { name: 'Delisting Risk Screening', description: 'Screens low-priced and loss-making A-shares for delisting and ST risks against mandatory delisting criteria covering trading, financial, compliance and major legal violations.' },
+  },
   dragon_head: {
     zh: { name: '龙头策略', description: '板块轮动中识别龙头股。适用于板块启动或行业催化剂出现时。' },
     en: { name: 'Dragon Head', description: 'Identifies sector-leading stocks during sector rotation. Suited to sector breakouts or new industry catalysts.' },
@@ -135,6 +139,7 @@ const STRATEGY_CATEGORY_MAP: Record<string, Exclude<StrategyCategoryId, 'all'>> 
   one_yang_three_yin: 'pattern_reversal',
   box_oscillation: 'framework',
   chan_theory: 'framework',
+  delisting_risk: 'framework',
   emotion_cycle: 'framework',
   event_driven: 'framework',
   expectation_repricing: 'framework',

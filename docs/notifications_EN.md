@@ -115,7 +115,7 @@ The built-in `.github/workflows/00-daily-analysis.yml` imports an explicit set o
 | `NOTIFICATION_MIN_SEVERITY` | advanced | noise | Variable or Secret | - |
 | `NOTIFICATION_DAILY_DIGEST_ENABLED` | advanced | noise | Variable or Secret | `false` |
 
-Default Actions workflows intentionally do not auto-map `MARKDOWN_TO_IMAGE_CHANNELS` or `MERGE_EMAIL_NOTIFICATION`.
+The current workflow maps `MERGE_EMAIL_NOTIFICATION`, reading the matching Variable first, then the Secret, and defaulting to `false` so merged notifications remain opt-in. `MARKDOWN_TO_IMAGE_CHANNELS` is still unmapped; enabling image conversion requires an explicit workflow mapping and installation of the selected rendering tool.
 
 ## Share Image Report Templates
 
